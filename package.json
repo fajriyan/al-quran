@@ -15,8 +15,6 @@
    "scripts": {
       "dev": "vite",
       "build": "vite build",
-      "test": "vite test",
-      "eject": "vite eject",
       "serve": "vite preview"
    },
    "devDependencies": {
