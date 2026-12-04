@@ -1,105 +1,75 @@
-# Project Qur'an Digital
+# Al Qur'an Digital
 
-Project Al Qur'an Digital merupakan sebuah website yang sederhana untuk membaca
-Al Qur'an dengan mudah tanpa harus melakukan install aplikasi, project ini
-bermula dari keresahan saya ketika ingin melakukan copy surah alquran dan saya
-mengalami kesulitan untuk mencari sumber yang mudah untuk melakukan itu, oleh
-karena itu saya membuat project ini untuk membantu semua orang dalam membaca dan
-memanfaatkannya untuk kebaikan, semoga bermanfaat dan terimakasih.
+Baca Al Qur'an 30 juz langsung di browser tanpa install aplikasi. Lengkap dengan terjemahan Bahasa Indonesia, tafsir per ayat, murottal, dan bisa dibaca offline.
 
-[![Build](https://img.shields.io/github/followers/fajriyan?label=Follow%20Me&style=social)](https://github.com/login?return_to=https%3A%2F%2Fgithub.com%2Ffajriyan)
-[![Badges](https://img.shields.io/github/stars/fajriyan/al-quran?style=social)]()
-[![Badges](https://img.shields.io/github/languages/code-size/fajriyan/al-quran?label=Code%20Size&style=social)]()
-[![Badges](https://img.shields.io/github/directory-file-count/fajriyan/al-quran?label=All%20Files&style=social)]()
-[![Badges](https://img.shields.io/github/package-json/v/fajriyan/al-quran?label=package.json%20v.&style=social)]()
-[![Badges](https://img.shields.io/npm/l/react?style=social)]()
+[![CI](https://github.com/fajriyan/al-quran/actions/workflows/ci.yml/badge.svg)](https://github.com/fajriyan/al-quran/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-7-646CFF?logo=vite&logoColor=white)](https://vite.dev/)
 
-## Donation
+**Demo langsung:** https://al-quran.pages.dev/
 
-if this project helps you, you can give it a cup of coffee. thanks!
+## Fitur
 
-- [buymeacoffee](https://www.buymeacoffee.com/fajriyan)
-- [saweria](https://saweria.co/fajriyan)
+- 114 surah lengkap dengan teks Arab, transliterasi Latin, dan terjemahan Bahasa Indonesia
+- Tafsir per ayat dan murottal per surah
+- Pencarian surah dengan shortcut `Ctrl/⌘ + K`
+- Bookmark "Lanjutkan Baca" dan catatan absensi harian
+- Mode gelap, pengaturan ukuran huruf, serta bagikan kartu ayat sebagai gambar
+- PWA: pasang di home screen dan unduh seluruh surah untuk dibaca offline
+- Zikir Al Matsurat, kuis, kumpulan doa harian, dan kumpulan ayat bergambar
+- Jadwal sholat per kota dan hitung mundur Ramadhan
 
-## How to run it
+## Tech Stack
 
-Untuk menjalankan project ini kalian bisa melakukan dengan 2 cara, sebagai
-berikut :
+React 19 · Vite 7 · React Router 8 · Tailwind CSS 4 · vite-plugin-pwa · React Hot Toast · Fuse.js · html2canvas
 
-### `Access Here (Online)`
+Sumber data: [equran.id](https://equran.id/) (surah, tafsir, doa) dan [aladhan.com](https://aladhan.com/) (jadwal sholat).
 
-Kalian bisa melakukan pengaksesan website secara online
-[disini](https://github.com/fajriyan/al-quran/releases/tag/Latest).
+## Menjalankan proyek
 
-### `Download Project (Run Offline)`
+Butuh Node.js **>= 22.22.0**.
 
-1. Cara kedua bisa digunakan apabila ingin melakukan run dengan `offline` dengan
-   langsung melakukan
-   [download project](https://github.com/fajriyan/al-quran.git).
-2. Jalankan fungsi `npm i` untuk install dependensi yang dibutuhkan.
-3. Kalian buka dengan vscode dan buka jalankan command `npm start`.
+```bash
+git clone https://github.com/fajriyan/al-quran.git
+cd al-quran
+npm install
+npm run dev
+```
 
-## Screenshot
+### Script
 
-- 🏠 Homepage
-  ![image](https://github.com/fajriyan/al-quran/assets/56616688/39d527fe-9285-48fe-b6c3-78e774bb8d39)
+| Perintah       | Fungsi                            |
+| -------------- | --------------------------------- |
+| `npm run dev`  | Jalankan dev server               |
+| `npm run build`| Build produksi ke folder `build/` |
+| `npm run serve`| Preview hasil build               |
 
-- 📃 Single Page
-  ![image](https://github.com/fajriyan/al-quran/assets/56616688/a9d41050-80e0-4a40-b75a-58faa35aa2e2)
+## Struktur
 
-- 📎 About
-  ![image](https://github.com/fajriyan/al-quran/assets/56616688/671aae3c-9e8e-4d36-ae2c-81ab589a5803)
+```text
+src/
+  components/   Navigation, Footer, Adzan, Attendance, InstallPWA
+  data/         metadata surah, matsurat, kuis, ayat
+  hooks/        fetch + cache localStorage (useSurah, useAyat, useDoa, ...)
+  lib/          API client, context, helper link
+  page/         homepage, detailSurah, matsurat, quiz, screensaver, ...
+```
 
-## Support
+## Screenshots
 
-Project ini tentunya tidak lepas dari berbagai pihak yang telah membantu, oleh
-karena itu saya menyampaikan banyak 🙏Terimakasih kepada semua pihak yang sudah
-mendukung project ini sampai live. Berikut beberapa pihak yang telah membantu
-dapat dilihat [disini](https://al-quran.pages.dev/about/)
+| Homepage | Detail Surah | Tentang |
+| --- | --- | --- |
+| ![Homepage](https://github.com/fajriyan/al-quran/assets/56616688/39d527fe-9285-48fe-b6c3-78e774bb8d39) | ![Detail Surah](https://github.com/fajriyan/al-quran/assets/56616688/a9d41050-80e0-4a40-b75a-58faa35aa2e2) | ![Tentang](https://github.com/fajriyan/al-quran/assets/56616688/671aae3c-9e8e-4d36-ae2c-81ab589a5803) |
 
-## Latest Issue
+## Kontribusi
 
-- [x] Fix Search Error with Space
-- [x] Scroll detail Post Error
-- [x] Button "Lanjutkan Membaca" Error
-- [x] scroll in home error
+Laporan bug dan usulan fitur lewat [GitHub Issues](https://github.com/fajriyan/al-quran/issues/new). Pull request dipersilakan.
 
-## Next Update
+## Dukungan
 
-- [x] Add copy link surat ke berapa
-- [x] Add Toast
-- [x] Create Save and delte Bookmark surah
-- [x] Create Button "Lanjutkan Membaca" in Card Bookmark
-- [x] Fix Structure folder
-- [x] create page changelog
-- [x] create dark mode
-- [x] create dzikir al matsurat
-- [x] create al quran with PWA
-- [x] add option setting font size in al matsurat
-- [x] optimize speed, implement cahce
-- [ ] optimize seo
-- [ ] create page mini blog
-- [ ] upsate to react 19
+Jika proyek ini membantu, kamu bisa mendukung lewat [buymeacoffee](https://www.buymeacoffee.com/fajriyan) atau [saweria](https://saweria.co/fajriyan).
 
-## Changelog
+## Lisensi
 
-- Update [0.1.0] - Fix Error Key and add Donation Button
-- Update [1.2.0] - New design Navbar and Control Copy Button
-- Update [1.3.2] - Add feature save surah
-- Update [1.4.0] - Add new featured and fix bug scroll
-- Update [1.4.5] - Add favotite and adjust card
-- Update [1.4.9] - Add page 404 and fix bug
-- Update [1.5.0] - Migrate to Vite and fix 9 vulnerabilities
-- Update [1.5.2] - Improve SEO and update ui mobile
-- Update [1.5.5] - Fixing structure folder
-- Update [1.5.9] - Improve UI and fix some error in console
-- Update [1.6.0] - fix error and layout tablet
-- Update [1.6.2] - update some function page home and single surah
-- update [1.6.5] - add tafsir per ayat
-- update [1.7.0] - clean up folder structure and code
-- update [1.7.3] - create loading bar and fix bug
-- update [1.8.0] - create PWA
-
-## Issue Report
-
-📢[Report Issue Here](https://github.com/fajriyan/al-quran/issues/new)
+[MIT](LICENSE) © 2026 fajriyan.
