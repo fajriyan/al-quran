@@ -1,39 +1,11 @@
 import LinkProgresBars from "@/lib/LinkProgresBars";
-import { useContext, useEffect, useState } from "react";
-import ThemeContext from "@/lib/ThemeContext";
+import { useState } from "react";
+import { useTheme } from "@/lib/useTheme";
 import numbertosurah from "@/data/numbertosurah.json";
 
 const Navigation = (props) => {
-   const [theme, setTheme] = useContext(ThemeContext);
-   const root = window.document.documentElement;
-   let storageTheme = JSON.parse(localStorage.getItem("theme"));
+   const [theme, toggleTheme] = useTheme();
    const [open, setOpen] = useState(false);
-
-   const handleTheme = () => {
-      if (storageTheme.theme == "light") {
-         setTheme("dark");
-         localStorage.setItem(
-            "theme",
-            JSON.stringify({
-               theme: "dark",
-               key: "201273891793871263120",
-            }),
-         );
-         root.classList.remove("light");
-         root.classList.add("dark");
-      } else if (storageTheme.theme == "dark") {
-         setTheme("light");
-         localStorage.setItem(
-            "theme",
-            JSON.stringify({
-               theme: "light",
-               key: "231273891793871263123",
-            }),
-         );
-         root.classList.remove("dark");
-         root.classList.add("light");
-      }
-   };
 
    return (
       <div className="backdrop-blur-md bg-white/85 dark:bg-gray-800/60 border-b dark:border-gray-900 sticky top-0 z-100 h-[60px]">
@@ -80,7 +52,7 @@ const Navigation = (props) => {
             <div className="flex-none">
                <ul className="flex gap-2 items-center">
                   <li>
-                     <button className="border p-2 rounded-md border-slate-300 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-700" onClick={handleTheme}>
+                     <button className="border p-2 rounded-md border-slate-300 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-700" onClick={toggleTheme}>
                         {theme == "dark" ? (
                            <svg xmlns="http://www.w3.org/2000/svg" width="23" height="23" fill="currentColor" className="bi bi-moon-stars-fill" viewBox="0 0 16 16">
                               <path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278" />

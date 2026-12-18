@@ -62,6 +62,10 @@ src/
 | --- | --- | --- |
 | ![Homepage](https://github.com/fajriyan/al-quran/assets/56616688/39d527fe-9285-48fe-b6c3-78e774bb8d39) | ![Detail Surah](https://github.com/fajriyan/al-quran/assets/56616688/a9d41050-80e0-4a40-b75a-58faa35aa2e2) | ![Tentang](https://github.com/fajriyan/al-quran/assets/56616688/671aae3c-9e8e-4d36-ae2c-81ab589a5803) |
 
+## Changelog
+
+Riwayat perubahan per versi ada di [CHANGELOG.md](CHANGELOG.md), sedangkan halaman commit langsung tersedia di `/changelog`.
+
 ## Kontribusi
 
 Laporan bug dan usulan fitur lewat [GitHub Issues](https://github.com/fajriyan/al-quran/issues/new). Pull request dipersilakan.
