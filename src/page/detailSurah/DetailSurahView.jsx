@@ -1,4 +1,5 @@
 import Navigation from "@/components/Navigation";
+import AyatMarker from "@/components/AyatMarker";
 import { useEffect, useMemo, useState, useRef, memo } from "react";
 import { toast } from "react-hot-toast";
 import { Link } from "react-router";
@@ -26,8 +27,25 @@ const DetailSurahView = ({
    isPlaying,
    setActiveTab,
    activeMenu,
+   setActiveMenu,
 }) => {
    const [sideMenu, setSideMenu] = useState(false);
+   const [copied, setCopied] = useState(null); // { nomor, type: "ar" | "idn" }
+   const [menuPos, setMenuPos] = useState(null);
+
+   useEffect(() => {
+      if (activeMenu == null) return;
+      const close = () => {
+         setActiveMenu(null);
+         setMenuPos(null);
+      };
+      window.addEventListener("scroll", close, { passive: true });
+      window.addEventListener("resize", close);
+      return () => {
+         window.removeEventListener("scroll", close);
+         window.removeEventListener("resize", close);
+      };
+   }, [activeMenu, setActiveMenu]);
    const [shareState, setShareState] = useState({
       open: false,
       loading: false,
@@ -240,13 +258,11 @@ const DetailSurahView = ({
                               <div className="arab sm:px-3 lg:pl-2 w-full md:w-[90%] lg:w-[94%]" style={{ fontSize: font.arab + "px" }}>
                                  {single.ar}
                                  {"  "}
-                                 <span className="relative inline-flex items-center justify-center min-w-7 px-1 h-7 text-[14px] font-arabic">
-                                    <span className="absolute inset-0 border border-slate-700 dark:border-gray-400 rounded-lg"></span>
-                                    <span className="absolute inset-1 border border-slate-700 dark:border-gray-400 rounded-lg"></span>
-                                    <span className={`relative z-10 text-[16px] ${isFriday ? "text-yellow-800 dark:text-yellow-200" : "text-green-800 dark:text-green-200"}`}>
-                                       {toArabicNumber(single.nomor)}
-                                    </span>
-                                 </span>
+                                 <AyatMarker
+                                    className={isFriday ? "text-yellow-800 dark:text-yellow-200" : "text-green-800 dark:text-green-200"}
+                                 >
+                                    {toArabicNumber(single.nomor)}
+                                 </AyatMarker>
                               </div>
 
                               <p className="w-full sm:px-3 text-left mt-2 text-[15px] lg:w-[94%] lg:mt-7 nunito lg:pr-2" style={{ fontSize: font.idn + "px" }}>
@@ -282,7 +298,10 @@ const DetailSurahView = ({
                   </div>
                )}
                {activeTab === 1 && (
-                  <div className="p-4 bg-gray-50/50 dark:bg-gray-900 dark:border-gray-800 border border-slate-200 rounded-xl relative">
+                  <div
+                      className="p-4 bg-gray-50/50 dark:bg-gray-900 dark:border-gray-800 border border-slate-200 rounded-xl relative"
+                      onClick={() => setActiveMenu(null)}
+                   >
                      <div
                         className="arab px-3 lg:px-4 w-full leading-loose"
                         style={{
@@ -294,67 +313,57 @@ const DetailSurahView = ({
                         {dataDetails?.ayat?.map((single) => (
                            <span
                               key={single.nomor + single.surah}
-                              className="relative cursor-pointer hover:bg-slate-100 dark:hover:bg-gray-800 border border-gray-50/50 dark:border-gray-900 dark:hover:border-slate-800 pr-2 hover:border-slate-200 rounded-md"
-                              onClick={() => setActiveMenu(activeMenu === single.nomor ? null : single.nomor)}
+                              className={`relative cursor-pointer pr-2 rounded-md border ${
+                                 activeMenu === single.nomor
+                                    ? "bg-slate-200/70 dark:bg-gray-800 border-slate-400 dark:border-slate-600 ring-1 ring-slate-400/60 dark:ring-slate-500/40"
+                                    : "hover:bg-slate-100 dark:hover:bg-gray-800 border-gray-50/50 dark:border-gray-900 dark:hover:border-slate-800 hover:border-slate-200"
+                              }`}
+                              aria-pressed={activeMenu === single.nomor}
+                              onClick={(e) => {
+                                 e.stopPropagation();
+                                 setMenuPos({ x: e.clientX, y: e.clientY });
+                                 setActiveMenu(activeMenu === single.nomor ? null : single.nomor);
+                              }}
                            >
                               {/* Teks Ayat + Nomor */}
                               {single.ar}{" "}
-                              <span className="relative inline-flex items-center justify-center min-w-7 px-1 h-7 text-[14px] font-arabic mx-1">
-                                 <span className="absolute inset-0 border border-slate-700 dark:border-slate-400 rounded-full"></span>
-                                 <span className="absolute inset-1 border border-slate-700 dark:border-slate-400 rounded-full"></span>
-                                 <span className={`relative z-10 text-[16px] ${isFriday ? "text-yellow-800 dark:text-yellow-200" : "text-green-800 dark:text-green-200"}`}>
-                                    {toArabicNumber(single.nomor)}
-                                 </span>
-                              </span>
+                              <AyatMarker
+                                 className={isFriday ? "text-yellow-800 dark:text-yellow-200" : "text-green-800 dark:text-green-200"}
+                              >
+                                 {toArabicNumber(single.nomor)}
+                              </AyatMarker>
                               {/* Menu muncul saat ayat diklik */}
                               {activeMenu === single.nomor && (
-                                 <div className="absolute right-0 flex flex-row-reverse gap-2 top-[45px] bg-white dark:bg-slate-800 border rounded-md shadow-md text-sm w-max h-[40px] px-1 py-0.5 z-50">
+                                 <div
+                                    dir="ltr"
+                                    className="fixed z-50 flex w-[170px] max-w-[calc(100vw-16px)] flex-col rounded-xl border border-slate-200 dark:border-gray-700 bg-white/95 dark:bg-slate-800/95 backdrop-blur-md shadow-lg p-1 text-sm"
+                                    style={{
+                                       left: menuPos ? Math.min(Math.max(menuPos.x - 85, 8), window.innerWidth - 178) : 8,
+                                       top: menuPos ? (window.innerHeight - menuPos.y > 190 ? menuPos.y + 12 : Math.max(8, menuPos.y - 128)) : 8,
+                                    }}
+                                    onClick={(e) => e.stopPropagation()}
+                                 >
                                     <button
-                                       className="p-2 hover:bg-gray-100 dark:hover:bg-slate-700 cursor-pointer rounded-md"
+                                       className={`flex items-center gap-2 px-3 py-2 rounded-lg text-left ${copied?.nomor === single.nomor && copied.type === "ar" ? "bg-slate-200 dark:bg-slate-700 font-medium" : "hover:bg-slate-100 dark:hover:bg-slate-700"}`}
+                                       aria-pressed={copied?.nomor === single.nomor && copied.type === "ar"}
                                        onClick={() => {
-                                          navigator.clipboard.writeText(single.ar).then(() => {
-                                             toast.success("Copy Ayat Berhasil");
-                                          });
+                                          navigator.clipboard.writeText(single.ar).then(() => { toast.success("Ayat disalin"); setCopied({ nomor: single.nomor, type: "ar" }); }).catch(() => toast.error("Gagal menyalin"));
                                        }}
                                     >
-                                       <svg
-                                          xmlns="http://www.w3.org/2000/svg"
-                                          width="18"
-                                          height="18"
-                                          viewBox="0 0 24 24"
-                                          fill="none"
-                                          stroke="currentColor"
-                                          strokeWidth="2"
-                                          strokeLinecap="round"
-                                          strokeLinejoin="round"
-                                          className="lucide lucide-save-all-icon lucide-save-all"
-                                       >
-                                          <path d="M10 2v3a1 1 0 0 0 1 1h5" />
-                                          <path d="M18 18v-6a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6" />
-                                          <path d="M18 22H4a2 2 0 0 1-2-2V6" />
-                                          <path d="M8 18a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9.172a2 2 0 0 1 1.414.586l2.828 2.828A2 2 0 0 1 22 6.828V16a2 2 0 0 1-2.01 2z" />
+                                       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 text-slate-500">
+                                          <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                                          <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
                                        </svg>
+                                       <span>{copied?.nomor === single.nomor && copied.type === "ar" ? "Disalin \u2713" : "Salin Ayat"}</span>
                                     </button>
                                     <button
-                                       className="p-2 hover:bg-gray-100 dark:hover:bg-slate-700 cursor-pointer rounded-md"
+                                       className={`flex items-center gap-2 px-3 py-2 rounded-lg text-left ${copied?.nomor === single.nomor && copied.type === "idn" ? "bg-slate-200 dark:bg-slate-700 font-medium" : "hover:bg-slate-100 dark:hover:bg-slate-700"}`}
+                                       aria-pressed={copied?.nomor === single.nomor && copied.type === "idn"}
                                        onClick={() => {
-                                          navigator.clipboard.writeText(single.idn).then(() => {
-                                             toast.success("Copy Terjemahan Berhasil");
-                                          });
+                                          navigator.clipboard.writeText(single.idn).then(() => { toast.success("Terjemahan disalin"); setCopied({ nomor: single.nomor, type: "idn" }); }).catch(() => toast.error("Gagal menyalin"));
                                        }}
                                     >
-                                       <svg
-                                          xmlns="http://www.w3.org/2000/svg"
-                                          width="18"
-                                          height="18"
-                                          viewBox="0 0 24 24"
-                                          fill="none"
-                                          stroke="currentColor"
-                                          strokeWidth="2"
-                                          strokeLinecap="round"
-                                          strokeLinejoin="round"
-                                          className="lucide lucide-scan-text-icon lucide-scan-text"
-                                       >
+                                       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 text-slate-500">
                                           <path d="M3 7V5a2 2 0 0 1 2-2h2" />
                                           <path d="M17 3h2a2 2 0 0 1 2 2v2" />
                                           <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
@@ -363,30 +372,19 @@ const DetailSurahView = ({
                                           <path d="M7 12h10" />
                                           <path d="M7 16h6" />
                                        </svg>
+                                       <span>{copied?.nomor === single.nomor && copied.type === "idn" ? "Disalin \u2713" : "Salin Terjemahan"}</span>
                                     </button>
-                                    <button className="p-2 hover:bg-gray-100 dark:hover:bg-slate-700 cursor-pointer rounded-md flex justify-center items-center">
-                                       <label
-                                          htmlFor={`tafsir-modal-${single.nomor}`}
-                                          id="btn-modal-4"
-                                          className="cursor-pointer"
-                                          onClick={(e) => e.stopPropagation()} // <-- penting
-                                       >
-                                          <svg
-                                             xmlns="http://www.w3.org/2000/svg"
-                                             width="18"
-                                             height="18"
-                                             viewBox="0 0 24 24"
-                                             fill="none"
-                                             stroke="currentColor"
-                                             stroke-width="2"
-                                             stroke-linecap="round"
-                                             stroke-linejoin="round"
-                                             className="lucide lucide-messages-square-icon lucide-messages-square"
-                                          >
-                                             <path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
-                                             <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" />
-                                          </svg>
-                                       </label>
+                                    <button
+                                       className={`flex items-center gap-2 px-3 py-2 rounded-lg text-left ${currentBookmark === single.nomor ? "bg-slate-200 dark:bg-slate-700 font-medium" : "hover:bg-slate-100 dark:hover:bg-slate-700"}`}
+                                       aria-pressed={currentBookmark === single.nomor}
+                                       onClick={() => {
+                                          saveAyat(single.surah, single.nomor, dataDetails.nama_latin);
+                                       }}
+                                    >
+                                       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 text-slate-500">
+                                          <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+                                       </svg>
+                                       <span>{currentBookmark === single.nomor ? "Tersimpan" : "Simpan Bookmark"}</span>
                                     </button>
                                  </div>
                               )}

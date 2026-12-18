@@ -176,6 +176,7 @@ const DetailSurah = () => {
          isPlaying={isPlaying}
          setActiveTab={setActiveTab}
          activeMenu={activeMenu}
+         setActiveMenu={setActiveMenu}
       />
    );
 };
