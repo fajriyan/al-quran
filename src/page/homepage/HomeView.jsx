@@ -4,8 +4,8 @@ import LinkProgresBars from "@/lib/LinkProgresBars";
 import Adzan from "@/components/Adzan";
 import Attendance from "@/components/Attendance";
 import InstallPWA from "@/components/InstallPWA";
-import { memo, useContext } from "react";
-import ThemeContext from "@/lib/ThemeContext";
+import { memo } from "react";
+import { useTheme } from "@/lib/useTheme";
 
 const HomeView = ({
    showBT,
@@ -34,35 +34,7 @@ const HomeView = ({
    isOnline,
    searchInputRef,
 }) => {
-   const [theme, setTheme] = useContext(ThemeContext);
-   const root = window.document.documentElement;
-
-   let storageTheme = JSON.parse(localStorage.getItem("theme"));
-   const handleTheme = () => {
-      if (storageTheme.theme == "light") {
-         setTheme("dark");
-         localStorage.setItem(
-            "theme",
-            JSON.stringify({
-               theme: "dark",
-               key: "201273891793871263120",
-            }),
-         );
-         root.classList.remove("light");
-         root.classList.add("dark");
-      } else if (storageTheme.theme == "dark") {
-         setTheme("light");
-         localStorage.setItem(
-            "theme",
-            JSON.stringify({
-               theme: "light",
-               key: "231273891793871263123",
-            }),
-         );
-         root.classList.remove("dark");
-         root.classList.add("light");
-      }
-   };
+   const [theme, toggleTheme] = useTheme();
 
    try {
       return (
@@ -119,7 +91,7 @@ const HomeView = ({
                   {/* <div className="text-xs">{ramadhanInfo.ramadhanGregorian}</div> */}
                </button>
 
-               <button className="fixed bottom-24 right-0 rounded-l-full z-10 bg-gray-900 hover:bg-emerald-900 p-2 duration-500 group cursor-pointer" onClick={handleTheme}>
+               <button className="fixed bottom-24 right-0 rounded-l-full z-10 bg-gray-900 hover:bg-emerald-900 p-2 duration-500 group cursor-pointer" onClick={toggleTheme}>
                   {theme == "dark" ? (
                      <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5 fill-gray-300 group-hover:-rotate-20 duration-700" viewBox="0 0 16 16">
                         <path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278" />

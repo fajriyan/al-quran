@@ -287,3 +287,80 @@ html {
 html {
   scroll-padding-top: 80px;
 }
+
+/* Motion tokens (knowns-motion-tokens) — dipakai dialog doa harian. */
+:root {
+  --kn-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --kn-dur-fast: 120ms;
+  --kn-dur: 180ms;
+  --kn-dur-glide: 410ms;
+  --kn-ease-glide: linear(
+    0, 0.024, 0.084, 0.165, 0.257, 0.351, 0.443, 0.529, 0.607, 0.677,
+    0.738, 0.79, 0.834, 0.871, 0.901, 0.926, 0.945, 0.961, 0.973, 0.982,
+    0.989, 0.994, 0.998, 1, 1.002, 1.003, 1.003, 1.004, 1.004, 1.003,
+    1.003, 1.003, 1.003, 1.002, 1
+  );
+}
+
+/* Dialog choreography (knowns-view-choreography): enter 0.96+4px glide,
+   exit lebih cepat ke arah yang sama. Buka via keyboard hanya fade. */
+dialog[data-kn-dialog] {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  transition:
+    opacity var(--kn-dur) var(--kn-ease-out),
+    transform var(--kn-dur-glide) var(--kn-ease-glide),
+    overlay var(--kn-dur) allow-discrete,
+    display var(--kn-dur) allow-discrete;
+}
+dialog[data-kn-dialog]::backdrop {
+  opacity: 1;
+  transition:
+    opacity var(--kn-dur) var(--kn-ease-out),
+    overlay var(--kn-dur) allow-discrete,
+    display var(--kn-dur) allow-discrete;
+}
+dialog[data-kn-dialog]:not([open]) {
+  opacity: 0;
+  transform: scale(0.96) translateY(4px);
+  transition-duration: var(--kn-dur-fast);
+  transition-timing-function: var(--kn-ease-out);
+}
+dialog[data-kn-dialog]:not([open])::backdrop {
+  opacity: 0;
+  transition-duration: var(--kn-dur-fast);
+}
+dialog[data-kn-dialog][data-open-via="key"] {
+  transform: none;
+  transition:
+    opacity var(--kn-dur-fast) var(--kn-ease-out),
+    overlay var(--kn-dur-fast) allow-discrete,
+    display var(--kn-dur-fast) allow-discrete;
+}
+@starting-style {
+  dialog[data-kn-dialog][open] {
+    opacity: 0;
+    transform: scale(0.96) translateY(4px);
+  }
+  dialog[data-kn-dialog][open]::backdrop {
+    opacity: 0;
+  }
+  dialog[data-kn-dialog][data-open-via="key"][open] {
+    transform: none;
+  }
+}
+
+/* prefers-reduced-motion: state akhir sama, tanpa gerak (knowns-motion-accessibility). */
+@media (prefers-reduced-motion: reduce) {
+  dialog[data-kn-dialog],
+  dialog[data-kn-dialog]::backdrop {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+  dialog[data-kn-dialog]:not([open]) {
+    transform: none;
+  }
+}

@@ -105,12 +105,12 @@ const Home = () => {
       { surah: "Al Mulk", url: "67", alertFriday: false },
       { surah: "Yasin", url: "36", alertFriday: false },
       { surah: "Quiz", url: "quiz", ex: "nosurah", alertFriday: false },
-      // {
-      //    surah: "Do'a Harian",
-      //    url: "doa-harian",
-      //    ex: "nosurah",
-      //    alertFriday: false,
-      // },
+      {
+         surah: "Do'a Harian",
+         url: "doa-harian",
+         ex: "nosurah",
+         alertFriday: false,
+      },
    ];
 
    const { loading: Loading, dataSurah: dataSurat } = useSurah();
